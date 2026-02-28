@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loyihalar — Javohir G'afforov</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --c0:#050507;--c1:#0d0d12;--c2:#16161e;--c3:#1f1f2a;
+  --lime:#d4ff47;--blue:#4f8eff;--pink:#ff4fa3;
+  --text:#f0f0f5;--muted:#5a5a6e;--border:#1f1f2a;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--c0);color:var(--text);font-family:'Space Grotesk',sans-serif;cursor:none;overflow-x:hidden;}
+::selection{background:var(--lime);color:#000;}
+
+#cur,#cur2{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;}
+#cur{width:10px;height:10px;background:var(--lime);mix-blend-mode:exclusion;transition:transform .1s,width .3s,height .3s;}
+#cur2{width:40px;height:40px;border:1.5px solid rgba(212,255,71,.4);transition:transform .08s ease;margin-left:-15px;margin-top:-15px;}
+body:has(a:hover) #cur,body:has(button:hover) #cur{transform:scale(3);background:var(--pink);}
+body:has(a:hover) #cur2,body:has(button:hover) #cur2{width:60px;height:60px;margin-left:-25px;margin-top:-25px;border-color:var(--pink);}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:28px 60px;
+  background:rgba(5,5,7,.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;background:linear-gradient(135deg,var(--lime),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;}
+.nav-links{display:flex;gap:40px;list-style:none;}
+.nav-links a{color:var(--muted);font-size:13px;font-weight:500;text-decoration:none;letter-spacing:.5px;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--lime);}
+.nav-cta{background:var(--lime);color:#000;padding:10px 24px;font-weight:700;font-size:13px;text-decoration:none;transition:all .2s;clip-path:polygon(0 0,94% 0,100% 25%,100% 100%,6% 100%,0 75%);}
+.nav-cta:hover{background:#fff;}
+
+/* HERO BANNER */
+.page-hero{
+  padding:160px 60px 80px;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.glow{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;}
+.ph-inner{max-width:1300px;margin:0 auto;position:relative;z-index:1;}
+.ph-label{font-size:11px;letter-spacing:4px;color:var(--lime);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.ph-label::before{content:'';width:40px;height:1px;background:var(--lime);}
+.ph-title{font-family:'Playfair Display',serif;font-size:clamp(52px,8vw,100px);line-height:.9;letter-spacing:-3px;margin-bottom:24px;}
+.ph-title em{font-style:italic;background:linear-gradient(135deg,var(--lime),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ph-sub{font-size:18px;color:var(--muted);max-width:500px;line-height:1.7;font-weight:300;}
+.ph-count{
+  position:absolute;right:60px;top:50%;transform:translateY(-50%);
+  font-family:'Playfair Display',serif;font-size:180px;font-weight:700;
+  color:transparent;-webkit-text-stroke:1px var(--border);
+  line-height:1;user-select:none;
+}
+
+/* FILTER */
+.filter-bar{
+  max-width:1300px;margin:0 auto;
+  padding:40px 60px;
+  display:flex;gap:10px;flex-wrap:wrap;
+}
+.f-btn{
+  background:var(--c2);border:1px solid var(--border);
+  color:var(--muted);font-size:12px;font-weight:500;
+  padding:8px 20px;letter-spacing:.5px;cursor:none;
+  transition:all .2s;border-radius:100px;
+}
+.f-btn:hover,.f-btn.active{background:var(--lime);color:#000;border-color:var(--lime);}
+
+/* PROJECTS GRID */
+.projects-section{padding:0 60px 120px;max-width:1300px;margin:0 auto;}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--border);}
+
+.proj-card{
+  background:var(--c0);padding:0;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+  cursor:none;
+}
+.proj-card:hover{background:var(--c1);}
+.proj-card:hover .pc-arrow{opacity:1;transform:translate(0,0);}
+.proj-card:hover .pc-img{transform:scale(1.05);}
+
+.pc-thumb{
+  height:220px;overflow:hidden;
+  background:var(--c2);position:relative;
+}
+.pc-img{
+  width:100%;height:100%;object-fit:cover;object-position:top;
+  transition:transform .5s ease;filter:grayscale(20%) contrast(1.05);
+}
+.pc-thumb-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:60px;
+  background:var(--c2);
+  position:relative;
+}
+.pc-thumb-placeholder::after{
+  content:attr(data-num);
+  position:absolute;
+  font-family:'Playfair Display',serif;
+  font-size:100px;font-weight:700;
+  color:transparent;-webkit-text-stroke:1px var(--border);
+  right:16px;bottom:-10px;
+  transition:color .3s;
+}
+.proj-card:hover .pc-thumb-placeholder::after{-webkit-text-stroke-color:rgba(212,255,71,.1);}
+
+.pc-type-badge{
+  position:absolute;top:16px;left:16px;
+  background:var(--lime);color:#000;
+  font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 12px;
+}
+.pc-arrow{
+  position:absolute;top:16px;right:16px;
+  font-size:20px;color:var(--lime);
+  opacity:0;transform:translate(-4px,4px);
+  transition:all .3s;
+}
+
+.pc-body{padding:28px;}
+.pc-title{font-size:20px;font-weight:700;margin-bottom:8px;line-height:1.2;}
+.pc-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:18px;font-style:italic;}
+.pc-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.ptag{font-size:9px;border:1px solid var(--border);padding:4px 10px;color:#555;letter-spacing:1px;font-family:monospace;transition:all .2s;}
+.proj-card:hover .ptag{border-color:rgba(212,255,71,.15);color:var(--muted);}
+
+/* FEATURED — spans 2 cols */
+.proj-card.featured{grid-column:span 2;}
+.proj-card.featured .pc-thumb{height:320px;}
+
+/* CTA SECTION */
+.cta-section{
+  background:var(--c1);border-top:1px solid var(--border);
+  padding:100px 60px;text-align:center;
+}
+.cta-inner{max-width:600px;margin:0 auto;}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,60px);letter-spacing:-2px;margin-bottom:20px;}
+.cta-title span{font-style:italic;background:linear-gradient(135deg,var(--lime),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.cta-sub{color:var(--muted);font-size:16px;line-height:1.7;margin-bottom:40px;}
+.cta-btn{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--lime),var(--blue));color:#000;
+  padding:16px 48px;font-weight:700;font-size:15px;
+  text-decoration:none;transition:all .3s;
+  clip-path:polygon(0 0,93% 0,100% 20%,100% 100%,7% 100%,0 80%);
+}
+.cta-btn:hover{filter:brightness(1.1);transform:scale(1.04);}
+
+footer{
+  background:var(--c0);border-top:1px solid var(--border);
+  padding:32px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.ft-logo{font-family:'Playfair Display',serif;font-size:18px;background:linear-gradient(135deg,var(--lime),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ft-copy{font-size:12px;color:var(--muted);}
+.ft-back{font-size:12px;color:var(--muted);text-decoration:none;font-family:monospace;letter-spacing:2px;transition:color .2s;}
+.ft-back:hover{color:var(--lime);}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:998;}
+
+@media(max-width:900px){
+  nav{padding:20px 24px;}
+  .nav-links,.nav-cta{display:none;}
+  .page-hero,.filter-bar,.projects-section,.cta-section{padding-left:24px;padding-right:24px;}
+  .proj-grid{grid-template-columns:1fr;}
+  .proj-card.featured{grid-column:span 1;}
+  .ph-count{display:none;}
+  footer{flex-direction:column;gap:12px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">G'J</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">Haqimda</a></li>
+    <li><a href="index.html#skills">Ko'nikmalar</a></li>
+    <li><a href="projects.html" class="active">Loyihalar</a></li>
+    <li><a href="index.html#cert">Sertifikat</a></li>
+    <li><a href="index.html#contact">Aloqa</a></li>
+  </ul>
+  <a href="index.html#contact" class="nav-cta">Bog'lanish →</a>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="glow" style="width:500px;height:500px;background:rgba(212,255,71,.04);top:-100px;left:-100px;"></div>
+  <div class="glow" style="width:400px;height:400px;background:rgba(79,142,255,.04);top:50px;right:-100px;"></div>
+  <div class="ph-inner reveal">
+    <div class="ph-label">Portfolio</div>
+    <h1 class="ph-title">Mening<br><em>Loyihalarim</em></h1>
+    <p class="ph-sub">Real muammolarni hal qiluvchi, zamonaviy texnologiyalar bilan qurilgan ishlarim.</p>
+  </div>
+  <div class="ph-count">06</div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-bar reveal">
+  <button class="f-btn active" onclick="filter(this,'all')">Hammasi</button>
+  <button class="f-btn" onclick="filter(this,'backend')">Backend</button>
+  <button class="f-btn" onclick="filter(this,'design')">Dizayn</button>
+  <button class="f-btn" onclick="filter(this,'fullstack')">Full Stack</button>
+  <button class="f-btn" onclick="filter(this,'bot')">Bot</button>
+</div>
+
+<!-- PROJECTS -->
+<div class="projects-section">
+  <div class="proj-grid reveal">
+
+    <!-- 1 — Featured -->
+    <div class="proj-card featured" data-cat="backend">
+      <div class="pc-thumb">
+        <div class="pc-thumb-placeholder" data-num="01">🛒</div>
+        <span class="pc-type-badge">Django · Backend</span>
+        <span class="pc-arrow">↗</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">E-Commerce Platform</div>
+        <div class="pc-desc">To'liq funksional onlayn do'kon. To'lov tizimi, mahsulot katalogi, admin panel va mijoz paneli. Django REST Framework asosida qurilgan.</div>
+        <div class="pc-tags">
+          <span class="ptag">PYTHON</span><span class="ptag">DJANGO</span><span class="ptag">POSTGRESQL</span><span class="ptag">REST API</span><span class="ptag">STRIPE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="proj-card" data-cat="design">
+      <div class="pc-thumb">
+        <div class="pc-thumb-placeholder" data-num="02">🎨</div>
+        <span class="pc-type-badge">Grafik Dizayn</span>
+        <span class="pc-arrow">↗</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Brend Identifikatsiya</div>
+        <div class="pc-desc">IT kompaniya uchun to'liq brend paket — logo, rang palitasi, tipografiya va brand guidelines hujjati.</div>
+        <div class="pc-tags">
+          <span class="ptag">LOGO</span><span class="ptag">BRENDING</span><span class="ptag">ILLUSTRATOR</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="proj-card" data-cat="fullstack">
+      <div class="pc-thumb">
+        <div class="pc-thumb-placeholder" data-num="03">📋</div>
+        <span class="pc-type-badge">Full Stack</span>
+        <span class="pc-arrow">↗</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Task Management App</div>
+        <div class="pc-desc">Jamoa uchun real-time vazifalar boshqaruv tizimi. WebSocket, foydalanuvchi rollari va hisobot paneli.</div>
+        <div class="pc-tags">
+          <span class="ptag">DJANGO</span><span class="ptag">WEBSOCKET</span><span class="ptag">DOCKER</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="proj-card" data-cat="bot">
+      <div class="pc-thumb">
+        <div class="pc-thumb-placeholder" data-num="04">🤖</div>
+        <span class="pc-type-badge">Telegram Bot</span>
+        <span class="pc-arrow">↗</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Biznes Telegram Bot</div>
+        <div class="pc-desc">Avtomatlashtirilgan Telegram bot. Django backend, Webhook integratsiya va to'lov tizimi.</div>
+        <div class="pc-tags">
+          <span class="ptag">PYTHON</span><span class="ptag">TELEGRAM API</span><span class="ptag">DJANGO</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 — Featured -->
+    <div class="proj-card featured" data-cat="design">
+      <div class="pc-thumb">
+        <div class="pc-thumb-placeholder" data-num="05">📊</div>
+        <span class="pc-type-badge">UI Dizayn</span>
+        <span class="pc-arrow">↗</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Analytics Dashboard</div>
+        <div class="pc-desc">Zamonaviy monitoring uchun dashboard interfeysi. Interaktiv grafiklar, real-time ma'lumotlar va filter tizimi.</div>
+        <div class="pc-tags">
+          <span class="ptag">HTML/CSS</span><span class="ptag">JAVASCRIPT</span><span class="ptag">CHART.JS</span><span class="ptag">FIGMA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="proj-card" data-cat="design">
+      <div class="pc-thumb">
+        <div class="pc-thumb-placeholder" data-num="06">📱</div>
+        <span class="pc-type-badge">Marketing</span>
+        <span class="pc-arrow">↗</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Social Media Kit</div>
+        <div class="pc-desc">Brend uchun to'liq social media dizayn to'plami. Postlar, Stories, bannerlar va reklama materiallari.</div>
+        <div class="pc-tags">
+          <span class="ptag">ILLUSTRATOR</span><span class="ptag">PHOTOSHOP</span><span class="ptag">FIGMA</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section reveal">
+  <div class="cta-inner">
+    <h2 class="cta-title">Yangi loyiha <span>bormi?</span></h2>
+    <p class="cta-sub">Sizning g'oyangizni haqiqatga aylantirishga tayyorman. Keling, birgalikda ishlaylik.</p>
+    <a href="index.html#contact" class="cta-btn">Bog'lanish →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-logo">G'afforov Javohir</div>
+  <div class="ft-copy">© 2024 — Barcha huquqlar himoyalangan</div>
+  <a href="#" class="ft-back">↑ Yuqoriga</a>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.transform=`translate(${mx-5}px,${my-5}px)`;
+});
+(function loop(){cx+=(mx-cx)*.1;cy+=(my-cy)*.1;cur2.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop);})();
+
+// Reveal
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Filter
+function filter(btn, cat){
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.proj-card').forEach(c=>{
+    const show = cat==='all' || c.dataset.cat===cat;
+    c.style.opacity = show?'1':'0.2';
+    c.style.pointerEvents = show?'auto':'none';
+    c.style.transition='opacity .3s';
+  });
+}
+</script>
+</body>
+</html>
